@@ -2,25 +2,154 @@
 // Timeline and excerpt interaction adapted from the referenced murmurs page; see THIRD_PARTY_NOTICES.md.
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { siteConfig } from '../../site.config';
 import liveLogo from '../../assets/status/live-logo.webp';
-import { allStatuses, statusAnchor, statusStamp, statusWeek, statusText, statusURL } from '../../lib/status';
+import {
+  allStatuses,
+  statusAnchor,
+  statusStamp,
+  statusWeek,
+  statusText,
+  statusURL,
+} from '../../lib/status';
 import '../../styles/status.css';
 const entries = await allStatuses();
-const items = await Promise.all(entries.map(async entry => ({ entry, Content: (await render(entry)).Content, stamp: statusStamp(entry) })));
+const items = await Promise.all(
+  entries.map(async (entry) => ({
+    entry,
+    Content: (await render(entry)).Content,
+    stamp: statusStamp(entry),
+  })),
+);
 const months = new Map<string, typeof items>();
-for (const item of items) { const month = item.stamp.slice(0, 7); months.set(month, [...(months.get(month) || []), item]); }
-const bubbles = entries.map(entry => ({ anchor: statusAnchor(entry), text: statusText(entry), date: statusStamp(entry) }));
+for (const item of items) {
+  const month = item.stamp.slice(0, 7);
+  months.set(month, [...(months.get(month) || []), item]);
+}
+const bubbles = entries.map((entry) => ({
+  anchor: statusAnchor(entry),
+  text: statusText(entry),
+  date: statusStamp(entry),
+}));
 const first = bubbles[0];
 ---
-<Base title="状态" description="生活里的片刻想法，科研路上的零碎记录。长命功夫长命做。">
+
+<Base title="状态" description={siteConfig.status.description}>
   <section class="status-page shell" id="status-feed">
     <header class="status-hero">
-      <div class="status-portrait"><img src={liveLogo.src} alt="《风骚律师》中的索尔：It's all good, man." width={liveLogo.width} height={liveLogo.height} fetchpriority="high" decoding="async" /></div>
-      <div class="status-intro"><p class="eyebrow"><span>LIVE</span><span>/</span><span>{entries.length} NOTES</span></p><h1>Live <small>状态</small></h1><figure class="status-bubble"><blockquote id="status-quote" aria-live="polite">{first?.text || '把一闪而过的想法，留在这里。'}</blockquote><figcaption><time id="status-quote-date">{first?.date || '慢慢记录，常常回看'}</time><div class="status-actions">{first && <a id="status-quote-go" href={`#${first.anchor}`}>去看看 ↓</a>}<button type="button" id="status-shuffle" disabled={entries.length < 2}>换一条 ↻</button></div></figcaption></figure></div>
+      <div class="status-portrait">
+        <img
+          src={liveLogo.src}
+          alt={siteConfig.status.imageAlt}
+          width={liveLogo.width}
+          height={liveLogo.height}
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <div class="status-intro">
+        <p class="eyebrow">
+          <span>{siteConfig.status.heading.toUpperCase()}</span>
+          <span>/</span>
+          <span>{entries.length} NOTES</span>
+        </p>
+        <h1>
+          {siteConfig.status.heading} <small>状态</small>
+        </h1>
+        <figure class="status-bubble">
+          <blockquote id="status-quote" aria-live="polite">
+            {first?.text || '把一闪而过的想法，留在这里。'}
+          </blockquote>
+          <figcaption>
+            <time id="status-quote-date">{first?.date || '慢慢记录，常常回看'}</time>
+            <div class="status-actions">
+              {first && (
+                <a id="status-quote-go" href={`#${first.anchor}`}>
+                  去看看 ↓
+                </a>
+              )}
+              <button type="button" id="status-shuffle" disabled={entries.length < 2}>
+                换一条 ↻
+              </button>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
     </header>
-    <p class="status-hint"><span><kbd>f</kbd> / <kbd>g</kbd> 上下切换</span></p>
-    {months.size ? [...months].map(([month, notes]) => <section class="status-month" aria-label={`${month} 的状态`}><h2 class="status-month-label"><span>{month.replace('-', ' · ')}</span><span>{notes.length} 条</span></h2><ol class="status-notes">{notes.map(({ entry, Content, stamp }) => <li><article class="status-note" id={statusAnchor(entry)} tabindex="-1"><div class="status-meta"><time datetime={entry.data.date}>{stamp.slice(5)}</time><span>{statusWeek(entry)}</span>{entry.data.tags.map(tag => <span class="status-tag">#{tag}</span>)}</div><div class="status-note-body">{entry.data.title && <h3>{entry.data.title}</h3>}<div class="status-text prose" id={`body-${statusAnchor(entry)}`}><Content /></div><button type="button" class="status-expand" aria-expanded="false" aria-controls={`body-${statusAnchor(entry)}`} hidden>展开全文 ↓</button>{entry.data.cover && <figure class="status-print prose"><img src={entry.data.cover} alt={entry.data.coverAlt || entry.data.title || '状态配图'} loading="lazy" decoding="async" /></figure>}<a class="status-permalink" href={statusURL(entry)}>打开 →</a></div></article></li>)}</ol></section>) : <div class="status-empty"><p>这里留给下一次灵感。</p><span>记录想法，也记录生活。</span></div>}
-    <script type="application/json" id="status-quotes" set:html={JSON.stringify(bubbles).replace(/</g, '\u003c')} />
+    <p class="status-hint">
+      <span>
+        <kbd>f</kbd> / <kbd>g</kbd> 上下切换
+      </span>
+    </p>
+    {months.size ? (
+      [...months].map(([month, notes]) => (
+        <section class="status-month" aria-label={`${month} 的状态`}>
+          <h2 class="status-month-label">
+            <span>{month.replace('-', ' · ')}</span>
+            <span>{notes.length} 条</span>
+          </h2>
+          <ol class="status-notes">
+            {notes.map(({ entry, Content, stamp }) => (
+              <li>
+                <article class="status-note" id={statusAnchor(entry)} tabindex="-1">
+                  <div class="status-meta">
+                    <time datetime={entry.data.date}>{stamp.slice(5)}</time>
+                    <span>{statusWeek(entry)}</span>
+                    {entry.data.tags.map((tag) => (
+                      <span class="status-tag">#{tag}</span>
+                    ))}
+                  </div>
+                  <div class="status-note-body">
+                    {entry.data.title && <h3>{entry.data.title}</h3>}
+                    <div class="status-text prose" id={`body-${statusAnchor(entry)}`}>
+                      <Content />
+                    </div>
+                    <button
+                      type="button"
+                      class="status-expand"
+                      aria-expanded="false"
+                      aria-controls={`body-${statusAnchor(entry)}`}
+                      hidden
+                    >
+                      展开全文 ↓
+                    </button>
+                    {entry.data.cover && (
+                      <figure class="status-print prose">
+                        <img
+                          src={
+                            typeof entry.data.cover === 'string'
+                              ? entry.data.cover
+                              : entry.data.cover.src
+                          }
+                          alt={entry.data.coverAlt || entry.data.title || '状态配图'}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </figure>
+                    )}
+                    <a class="status-permalink" href={statusURL(entry)}>
+                      打开 →
+                    </a>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))
+    ) : (
+      <div class="status-empty">
+        <p>这里留给下一次灵感。</p>
+        <span>记录想法，也记录生活。</span>
+      </div>
+    )}
+    <script
+      type="application/json"
+      id="status-quotes"
+      set:html={JSON.stringify(bubbles).replace(/</g, '\u003c')}
+    />
   </section>
-  <script>import '../../scripts/status-feed';</script>
+  <script>
+    import '../../scripts/status-feed';
+  </script>
 </Base>

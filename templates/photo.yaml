@@ -1,0 +1,7 @@
+src: {{SRC_JSON}}
+title: {{TITLE_JSON}}
+date: {{DAY_JSON}}
+story: ""
+draft: true
+order: {{ORDER}}
+# 本地 /img/ 图片自动读取尺寸和颜色；外链可选填 width、height、color。

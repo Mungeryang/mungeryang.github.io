@@ -1,12 +1,66 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { allStatuses, statusAnchor, statusStamp, statusWeek, statusText, statusURL } from '../../lib/status';
+import {
+  allStatuses,
+  statusAnchor,
+  statusStamp,
+  statusWeek,
+  statusText,
+  statusURL,
+} from '../../lib/status';
 import '../../styles/status.css';
-export async function getStaticPaths() { const entries = await allStatuses(); return entries.map((entry, i) => ({ params: { id: entry.id }, props: { entry, newer: entries[i - 1], older: entries[i + 1] } })); }
+export async function getStaticPaths() {
+  const entries = await allStatuses();
+  return entries.map((entry, i) => ({
+    params: { id: entry.id },
+    props: { entry, newer: entries[i - 1], older: entries[i + 1] },
+  }));
+}
 const { entry, newer, older } = Astro.props;
 const { Content } = await render(entry);
 ---
+
 <Base title={entry.data.title || '一条状态'} description={statusText(entry, 160)} article>
-  <article class="status-detail shell"><a class="back-link" href={`/status/#${statusAnchor(entry)}`}>← 返回状态时间线</a><p class="status-detail-meta"><time datetime={entry.data.date}>{statusStamp(entry)} · {statusWeek(entry)}</time>{entry.data.tags.map(tag => <span>#{tag}</span>)}</p>{entry.data.title && <h1>{entry.data.title}</h1>}<div class="prose"><Content /></div>{entry.data.cover && <figure class="status-print prose"><img src={entry.data.cover} alt={entry.data.coverAlt || entry.data.title || '状态配图'} /></figure>}<nav class="status-adjacent" aria-label="其他状态">{newer ? <a href={statusURL(newer)}><span>← 更新的一条</span>{newer.data.title || statusText(newer, 30)}</a> : <span />}{older && <a href={statusURL(older)}><span>更早的一条 →</span>{older.data.title || statusText(older, 30)}</a>}</nav></article>
+  <article class="status-detail shell">
+    <a class="back-link" href={`/status/#${statusAnchor(entry)}`}>
+      ← 返回状态时间线
+    </a>
+    <p class="status-detail-meta">
+      <time datetime={entry.data.date}>
+        {statusStamp(entry)} · {statusWeek(entry)}
+      </time>
+      {entry.data.tags.map((tag) => (
+        <span>#{tag}</span>
+      ))}
+    </p>
+    {entry.data.title && <h1>{entry.data.title}</h1>}
+    <div class="prose">
+      <Content />
+    </div>
+    {entry.data.cover && (
+      <figure class="status-print prose">
+        <img
+          src={typeof entry.data.cover === 'string' ? entry.data.cover : entry.data.cover.src}
+          alt={entry.data.coverAlt || entry.data.title || '状态配图'}
+        />
+      </figure>
+    )}
+    <nav class="status-adjacent" aria-label="其他状态">
+      {newer ? (
+        <a href={statusURL(newer)}>
+          <span>← 更新的一条</span>
+          {newer.data.title || statusText(newer, 30)}
+        </a>
+      ) : (
+        <span />
+      )}
+      {older && (
+        <a href={statusURL(older)}>
+          <span>更早的一条 →</span>
+          {older.data.title || statusText(older, 30)}
+        </a>
+      )}
+    </nav>
+  </article>
 </Base>

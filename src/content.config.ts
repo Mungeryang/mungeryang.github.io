@@ -1,30 +1,68 @@
 import { defineCollection } from 'astro:content';
-import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
-const taxonomy = z.union([z.string(), z.array(z.union([z.string(), z.array(z.string())]))]).nullish().transform(value => value ? [...new Set([value].flat(2))] as string[] : []);
-const date = z.union([z.date(), z.string()]).transform(value => value instanceof Date ? value.toISOString() : value);
+import { z } from 'astro/zod';
+import { contentId } from './lib/content-utils.mjs';
+import { dateSchema, taxonomySchema, permalinkSchema, photoSchema } from './config/content-schema';
+
 const posts = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './source/_posts', generateId: ({ entry, data }) => {
-    // Hexo inferred this one post's date from its filesystem metadata.
-    if (entry === 'hello-world.md' && !data.date) data.date = '2024-08-05 00:00:00';
-    return entry.replace(/\.md$/, '');
-  } }),
-  schema: z.object({ title: z.string(), date, updated: date.optional(), tags: taxonomy, categories: taxonomy, index_img: z.string().nullish(), description: z.string().optional(), draft: z.boolean().default(false), sticky: z.number().default(0), comments: z.boolean().default(true) }),
-});
-const pages = defineCollection({
-  loader: glob({ pattern: '{about,picture,self}/index.md', base: './source', generateId: ({ entry }) => entry.split('/')[0] }),
-  schema: z.object({ title: z.string() }),
-});
-const statuses = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './source/status', generateId: ({ entry }) => entry.replace(/\.md$/, '') }),
+  loader: glob({
+    base: './src/content/blog',
+    pattern: '**/*.{md,mdx}',
+    generateId: ({ entry }) => contentId(entry),
+  }),
   schema: z.object({
-    title: z.string().optional(),
-    date: z.string().regex(/^\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})?)?$/, '日期请加引号，格式为 YYYY-MM-DD HH:mm:ss')
-      .refine(value => !Number.isNaN(new Date(value.length === 10 ? `${value}T00:00:00+08:00` : value.replace(' ', 'T') + (/(Z|[+-]\d{2}:\d{2})$/.test(value) ? '' : '+08:00')).valueOf()), '状态日期无效'),
-    tags: z.array(z.string()).default([]),
+    title: z.string(),
+    date: dateSchema,
+    updated: dateSchema.optional(),
+    description: z.string().optional(),
+    tags: taxonomySchema,
+    categories: taxonomySchema,
+    permalink: permalinkSchema.optional(),
+    index_img: z.string().nullish(),
     draft: z.boolean().default(false),
-    cover: z.string().refine(value => value.startsWith('/img/') || value.startsWith('https://'), '配图请使用 /img/ 路径或 HTTPS 链接').optional(),
-    coverAlt: z.string().optional(),
+    sticky: z.number().default(0),
+    comments: z.boolean().default(true),
   }),
 });
-export const collections = { posts, pages, statuses };
+
+const pages = defineCollection({
+  loader: glob({
+    base: './src/content/pages',
+    pattern: '**/*.{md,mdx}',
+    generateId: ({ entry }) => contentId(entry),
+  }),
+  schema: z.object({ title: z.string() }),
+});
+
+const statuses = defineCollection({
+  loader: glob({
+    base: './src/content/status',
+    pattern: '**/*.{md,mdx}',
+    generateId: ({ entry }) => contentId(entry),
+  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string().optional(),
+      date: dateSchema,
+      tags: z.array(z.string()).default([]),
+      draft: z.boolean().default(false),
+      cover: z
+        .union([
+          z.string().refine((value) => value.startsWith('/img/') || value.startsWith('https://')),
+          image(),
+        ])
+        .optional(),
+      coverAlt: z.string().optional(),
+    }),
+});
+
+const photos = defineCollection({
+  loader: glob({
+    base: './src/content/photos',
+    pattern: '**/*.{yaml,yml}',
+    generateId: ({ entry }) => contentId(entry),
+  }),
+  schema: photoSchema,
+});
+
+export const collections = { posts, pages, statuses, photos };
