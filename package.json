@@ -32,7 +32,7 @@
     "@fontsource-variable/source-serif-4": "^5.3.1",
     "@waline/client": "^3.16.2",
     "astro": "^7.4.13",
-    "katex": "^0.16.25",
+    "katex": "^0.19.1",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0",
     "sharp": "^0.35.5",
