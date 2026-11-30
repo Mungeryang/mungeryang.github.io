@@ -1,10 +1,10 @@
 ---
 import '../styles/global.css';
 interface Props { title?: string; description?: string; image?: string; article?: boolean; }
-const { title, description = '杨桂淼的个人博客。记录技术探索、科研心路和生活中的细微美好。slow is fast，长命功夫长命做。', image = '/img/bg/background4.png', article = false } = Astro.props;
+const { title, description = '杨桂淼的个人博客。记录科研探索、技术学习和个人成长。slow is fast，长命功夫长命做。', image = '/img/bg/background4.png', article = false } = Astro.props;
 const fullTitle = title ? `${title} · munger写字的地方` : 'munger写字的地方 · slow is fast';
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const nav = [['/', '文章'], ['/archives/', '归档'], ['/picture/', '照片墙'], ['/about/', '关于'], ['/links/', '友链']];
+const nav = [['/', '文章'], ['/archives/', '归档'], ['/picture/', '照片'], ['/about/', '关于'], ['/links/', '友链']];
 ---
 <!doctype html>
 <html lang="zh-CN"><head>
