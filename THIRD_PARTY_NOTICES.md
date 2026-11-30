@@ -20,3 +20,15 @@ and the license remain in the source distribution.
 
 Original photos and text belong to their respective owners; no photos
 from Jerry's Blog are included.
+
+## Status timeline
+
+The status timeline layout and excerpt interaction are adapted from the design
+of `src/pages/murmurs/index.astro` and `src/pages/murmurs/[...id].astro` in
+https://github.com/jerry609/jerry609.github.io (Apache-2.0).
+The license is included in `licenses/jerry-photo-gallery-Apache-2.0.txt`.
+
+This implementation uses the blog's own navigation and colors, a new notebook
+illustration, separate Markdown entries, China-time date handling, measured
+long-note folding, anchor navigation, and an integrated publishing command.
+No personal posts or images from the reference site are included.

@@ -13,6 +13,7 @@
     "build": "astro build && node scripts/verify-migration.mjs",
     "preview": "astro preview --host 127.0.0.1",
     "new": "node scripts/new-post.mjs",
+    "new:status": "node scripts/new-status.mjs",
     "publish": "node scripts/publish.mjs"
   },
   "dependencies": {

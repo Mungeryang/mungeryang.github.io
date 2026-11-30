@@ -15,4 +15,16 @@ const pages = defineCollection({
   loader: glob({ pattern: '{about,picture,self}/index.md', base: './source', generateId: ({ entry }) => entry.split('/')[0] }),
   schema: z.object({ title: z.string() }),
 });
-export const collections = { posts, pages };
+const statuses = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './source/status', generateId: ({ entry }) => entry.replace(/\.md$/, '') }),
+  schema: z.object({
+    title: z.string().optional(),
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})?)?$/, '日期请加引号，格式为 YYYY-MM-DD HH:mm:ss')
+      .refine(value => !Number.isNaN(new Date(value.length === 10 ? `${value}T00:00:00+08:00` : value.replace(' ', 'T') + (/(Z|[+-]\d{2}:\d{2})$/.test(value) ? '' : '+08:00')).valueOf()), '状态日期无效'),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+    cover: z.string().refine(value => value.startsWith('/img/') || value.startsWith('https://'), '配图请使用 /img/ 路径或 HTTPS 链接').optional(),
+    coverAlt: z.string().optional(),
+  }),
+});
+export const collections = { posts, pages, statuses };

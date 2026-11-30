@@ -36,12 +36,15 @@ export function publish(message) {
   run('npm', ['run', 'check']);
   console.log('\n[2/5] 构建博客…');
   run('npm', ['run', 'build']);
-  console.log('\n[3/5] 准备文章、照片清单与选中的本地图片…');
+  console.log('\n[3/5] 准备文章、状态、照片清单与选中的本地图片…');
   const changed = new Set([
     ...readGit(['diff', '--name-only', '-z', 'HEAD', '--', 'source']).split('\0'),
     ...readGit(['ls-files', '--others', '--exclude-standard', '-z', '--', 'source']).split('\0'),
   ].filter(Boolean));
-  const markdown = [...changed].filter(path => path.endsWith('.md') && path !== 'source/picture/index.md' && existsSync(path)).map(path => readFileSync(path, 'utf8'));
+  const markdown = [...changed].filter(path => path.endsWith('.md') && path !== 'source/picture/index.md' && existsSync(path)).map(path => readFileSync(path, 'utf8')).filter(body => {
+    const frontmatter = body.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    return !/^draft:\s*true(?:[ \t]+#.*)?[ \t]*$/m.test(frontmatter?.[1] || '');
+  });
   const photos = JSON.parse(readFileSync('src/data/photos.json', 'utf8'));
   const images = publicationImagePaths(photos, markdown);
   for (const image of images) if (!existsSync(image)) throw new Error(`找不到本地图片：${image}`);

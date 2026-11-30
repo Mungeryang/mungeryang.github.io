@@ -51,6 +51,8 @@ npm run publish -- "docs: 更新博客"
 
 ## 页面与设置
 
+- `source/status/*.md`：状态内容，使用 `npm run new:status -- "标题"` 新建，`npm run publish` 发布。完整说明见 [STATUS-GUIDE.md](STATUS-GUIDE.md)。
+
 - `source/about/index.md`：关于我。
 - `src/data/photos.json`：新版照片墙清单，默认空相册，只展示手动添加的照片；具体操作见 [PHOTO-GUIDE.md](PHOTO-GUIDE.md)。原 `source/picture/index.md` 保留作本地整理参考。
 - `source/self/index.md`：简历，PDF 为 `public/img/jianli/miao.pdf`。
