@@ -32,3 +32,10 @@ This implementation uses the blog's own navigation and colors, a new notebook
 illustration, separate Markdown entries, China-time date handling, measured
 long-note folding, anchor navigation, and an integrated publishing command.
 No personal posts or images from the reference site are included.
+
+## Fonts
+
+Source Serif 4, Geist, and Geist Mono are self-hosted through their Fontsource
+variable-font packages. These fonts are distributed under the SIL Open Font
+License 1.1; copies are in `licenses/source-serif-4-OFL.txt`,
+`licenses/geist-OFL.txt`, and `licenses/geist-mono-OFL.txt`.

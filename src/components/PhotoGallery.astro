@@ -400,7 +400,7 @@ const data = JSON.stringify(photos.map(({ file, ...photo }) => photo)).replace(/
     }
   }
 
-  .gallery-page { --font-mono: 'SFMono-Regular', Consolas, monospace; --gallery-accent: #d17b45; padding-block: 58px 75px; }
+  .gallery-page { --gallery-accent: #d17b45; padding-block: 58px 75px; }
   .mono { font-family: var(--font-mono); }
   .page-intro { padding-bottom: 30px; border-bottom: 1px solid var(--line); margin-bottom: 32px; }
   .page-intro .eyebrow { gap: 16px; font-size: 10px; }
@@ -468,7 +468,7 @@ const data = JSON.stringify(photos.map(({ file, ...photo }) => photo)).replace(/
   .memory-intro { position: relative; min-width: 0; padding-top: 4px; }
   .memory-kicker { font-size: 7px; letter-spacing: 1px; color: var(--muted); }
   .memory-intro h2 { display: flex; align-items: center; gap: 17px; font: 500 23px var(--serif); letter-spacing: 2px; margin: 14px 0 11px; }
-  .memory-intro h2 > span { font: 18px sans-serif; color: var(--accent); }
+  .memory-intro h2 > span { font: 18px var(--font-sans); color: var(--accent); }
   .memory-intro p { font-size: 11px; color: var(--muted); line-height: 1.9; margin: 0; }
   .memory-count { display: inline-block; margin-top: 16px; font-size: 9px; color: var(--accent); letter-spacing: .5px; }
   .memory-track { min-width: 0; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }

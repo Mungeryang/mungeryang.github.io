@@ -1,0 +1,12 @@
+@import '@fontsource-variable/source-serif-4';
+@import '@fontsource-variable/source-serif-4/wght-italic.css';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist/wght-italic.css';
+@import '@fontsource-variable/geist-mono';
+
+/* The three Latin font families use system CJK fallbacks for Chinese glyphs. */
+:root {
+  --font-sans: 'Geist Variable', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-serif: 'Source Serif 4 Variable', 'Songti SC', 'Noto Serif SC', STSong, serif;
+  --font-mono: 'Geist Mono Variable', 'PingFang SC', 'Microsoft YaHei', monospace;
+}

@@ -50,10 +50,10 @@ root.querySelector('#status-quote-go')?.addEventListener('click', event => {
 let at = -1;
 document.addEventListener('keydown', event => {
   if (!notes.length || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || (event.target as Element).closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),dialog') || document.querySelector('dialog[open]')) return;
-  if (event.key !== 'j' && event.key !== 'k') return;
+  if (event.key !== 'f' && event.key !== 'g') return;
   event.preventDefault();
   const focused = notes.findIndex(note => note === document.activeElement || note.contains(document.activeElement));
   if (focused >= 0) at = focused;
-  at = Math.min(notes.length - 1, Math.max(0, at + (event.key === 'j' ? 1 : -1))); jump(notes[at]);
+  at = Math.min(notes.length - 1, Math.max(0, at + (event.key === 'g' ? 1 : -1))); jump(notes[at]);
 });
 fromHash(); window.addEventListener('hashchange', fromHash);
