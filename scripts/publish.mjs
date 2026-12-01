@@ -5,9 +5,12 @@ import { pathToFileURL } from 'node:url';
 import { photoEntries, publicationImagePaths } from './lib/writing.mjs';
 export { publicationImagePaths } from './lib/writing.mjs';
 
-const git = (args) => execFileSync('git', args, { encoding: 'utf8' });
+const git = (args) => execFileSync('git', ['--no-pager', ...args], { encoding: 'utf8' });
 const run = (command, args, options = {}) =>
-  execFileSync(command, args, { stdio: 'inherit', ...options });
+  execFileSync(command, command === 'git' ? ['--no-pager', ...args] : args, {
+    stdio: 'inherit',
+    ...options,
+  });
 
 export function publish(message) {
   if (resolve(git(['rev-parse', '--show-toplevel']).trim()) !== resolve(process.cwd())) {
@@ -43,8 +46,10 @@ export function publish(message) {
   console.log(`已选择 ${contentFiles.length} 个内容文件和 ${images.length} 个引用的图片文件。`);
   console.log('\n[4/5] 创建 Git 提交…');
   if (git(['diff', '--cached', '--name-only']).trim()) {
+    // Git must not launch less/more and wait for a key in an interactive terminal.
     run('git', ['diff', '--cached', '--stat']);
     run('git', ['commit', '-m', message || 'docs: update blog content']);
+    console.log(`已创建提交：${git(['rev-parse', '--short', 'HEAD']).trim()}`);
   } else console.log('没有需要新提交的内容，将继续同步 GitHub。');
   console.log('\n[5/5] 推送 GitHub…');
   const configuredSSH = spawnSync('git', ['config', '--get', 'core.sshCommand'], {
