@@ -44,6 +44,13 @@ draft: false
 ![已有照片](/img/life/yanji1.jpg)
 ```
 
+也支持引用 `src/assets/` 中的图片：状态文件 `src/content/status/日期-标题.md`
+引用 `src/assets/status/aaai27.jpg` 时写
+`![AAAI 2027](../../assets/status/aaai27.jpg)`。文章在更深一层的
+`src/content/blog/文章目录/index.md` 时，写
+`![AAAI 2027](../../../assets/status/aaai27.jpg)`。
+`npm run publish` 会选择实际引用的资源，不会扫描整个图片目录。
+
 同目录图片由 Astro 处理，构建后地址可能变成 `/_astro/...`。正文里的本地下载文件、PDF 建议放在 `public/downloads/`，引用 `/downloads/文件名.pdf`。
 
 ## 状态

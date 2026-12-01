@@ -27,12 +27,25 @@ draft: false
 
 正文：`![照片说明](./photo.jpg)`，图片和 Markdown 放在同一目录。
 
+如果图片保存在 `src/assets/status/`，也可以保留该位置。在
+`src/content/status/` 中的状态 Markdown 里使用：
+
+```markdown
+![AAAI 2027](../../assets/status/aaai27.jpg)
+```
+
+`../../` 从状态文件所在目录回到 `src/`，再进入 `assets/status/`。
+不填写 `/Users/...` 的电脑绝对路径，也不要写成网页根路径 `/src/assets/...`。
+发布命令会自动提交被非草稿状态实际引用的图片，不会添加整个 `src/assets/` 文件夹。
+
 也可以在信息区加入：
 
 ```yaml
 cover: ./photo.jpg
 coverAlt: 照片说明
 ```
+
+同样可以写 `cover: ../../assets/status/aaai27.jpg`，将该图片作为状态配图。
 
 支持已有本地路径 `/img/life/photo.jpg` 或 HTTPS 图床链接。本地路径对应 `public/img/life/photo.jpg`。
 

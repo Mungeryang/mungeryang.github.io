@@ -27,6 +27,30 @@ test('publishing selects public and article-relative images but excludes drafts'
     'public/img/shared.jpg',
   ]);
 });
+test('publishing includes explicitly referenced Astro assets in status bodies and covers', () => {
+  assert.deepEqual(
+    publicationImagePaths(
+      [],
+      [
+        {
+          file: 'src/content/status/2026-12-01-example.md',
+          body: '---\ncover: ../../assets/status/aaai27.jpg\n---\n![AAAI 2027](../../assets/status/aaai27.jpg)',
+        },
+        {
+          file: 'src/content/status/draft.md',
+          body: '---\ndraft: true\ncover: ../../assets/status/private.jpg\n---\n',
+        },
+      ],
+    ),
+    ['src/assets/status/aaai27.jpg'],
+  );
+  assert.throws(() =>
+    publicationImagePaths(
+      [],
+      [{ file: 'src/content/status/example.md', body: '![图](../../private/secret.jpg)' }],
+    ),
+  );
+});
 test('publishing handles encoded paths and rejects directory escapes', () => {
   assert.deepEqual(
     publicationImagePaths(

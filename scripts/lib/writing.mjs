@@ -32,9 +32,13 @@ export function publicationImagePaths(photos, markdown = [], root = process.cwd(
     if (path.startsWith('/img/')) file = resolve(root, 'public', path.slice(1));
     else if (sourceFile && !path.startsWith('/')) file = resolve(root, dirname(sourceFile), path);
     else return;
-    const allowed = [resolve(root, 'public/img'), resolve(root, contentDirectory)];
+    const allowed = [
+      resolve(root, 'public/img'),
+      resolve(root, contentDirectory),
+      resolve(root, 'src/assets'),
+    ];
     if (!allowed.some((directory) => within(file, directory)))
-      throw new Error(`资源路径超出内容目录：${reference}`);
+      throw new Error(`资源路径超出内容或图片目录：${reference}`);
     if (!/\.(?:avif|webp|png|jpe?g|gif|svg|bmp|pdf)$/i.test(file)) return;
     paths.add(relative(root, file).split(sep).join('/'));
   };
