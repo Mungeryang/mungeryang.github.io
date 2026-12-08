@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import PublishingCalendar from './PublishingCalendar.astro';
+import GitHubLogo from './icons/github.svg';
+import HuggingFaceLogo from './icons/hugging-face.svg';
 import { allPosts, dateLabel } from '../lib/posts';
 import { siteConfig } from '../site.config';
 
@@ -20,7 +22,7 @@ const categoryCount = new Set(posts.flatMap((post) => post.data.categories)).siz
         <nav class="home-actions" aria-label="个人链接">
           {home.location && (
             <span class="home-button" title="Location">
-              <svg aria-hidden="true" viewBox="0 0 24 24">
+              <svg class="home-line-icon" aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z" />
                 <circle cx="12" cy="10" r="2.5" />
               </svg>
@@ -28,26 +30,23 @@ const categoryCount = new Set(posts.flatMap((post) => post.data.categories)).siz
             </span>
           )}
           <a class="home-button" href={author.github}>
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <circle cx="6" cy="5" r="2" />
-              <circle cx="6" cy="19" r="2" />
-              <circle cx="18" cy="6" r="2" />
-              <path d="M6 7v10m12-9a9 9 0 0 1-9 9H6" />
-            </svg>
+            <GitHubLogo class="github-mark" aria-hidden="true" width="15" height="15" />
             GitHub
           </a>
           {home.huggingFace && (
             <a class="home-button" href={home.huggingFace}>
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <circle cx="12" cy="11" r="8" />
-                <path d="M8.5 9h.01m7 0h.01M9 12.5c1.5 2 4.5 2 6 0M3 17l2.5 2.5M21 17l-2.5 2.5" />
-              </svg>
+              <HuggingFaceLogo
+                class="hugging-face-mark"
+                aria-hidden="true"
+                width="15"
+                height="15"
+              />
               Hugging Face
             </a>
           )}
           {home.email && (
             <a class="home-button" href={'mailto:' + home.email} title={home.email}>
-              <svg aria-hidden="true" viewBox="0 0 24 24">
+              <svg class="home-line-icon" aria-hidden="true" viewBox="0 0 24 24">
                 <rect x="3" y="5" width="18" height="14" rx="2" />
                 <path d="m4 7 8 6 8-6" />
               </svg>
@@ -166,11 +165,19 @@ const categoryCount = new Set(posts.flatMap((post) => post.data.categories)).siz
     width: 15px;
     height: 15px;
     flex: none;
+  }
+  .home-line-icon {
     fill: none;
     stroke: currentColor;
     stroke-width: 1.7;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+  .github-mark {
+    color: #000;
+  }
+  :global([data-theme='dark']) .github-mark {
+    color: #fff;
   }
   .home-section {
     display: grid;
