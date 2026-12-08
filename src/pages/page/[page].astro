@@ -1,19 +1,22 @@
 ---
-import Home from '../../components/Home.astro';
-import { allPosts } from '../../lib/posts';
+import Writing from '../../components/Writing.astro';
+import { postsForListing, postsPerPage } from '../../lib/posts';
+
 export async function getStaticPaths() {
-  const all = await allPosts();
-  const sorted = [...all].sort((a, b) => b.data.sticky - a.data.sticky);
-  return Array.from({ length: Math.max(0, Math.ceil(all.length / 10) - 1) }, (_, i) => ({
-    params: { page: String(i + 2) },
-    props: {
-      posts: sorted.slice((i + 1) * 10, (i + 2) * 10),
-      all,
-      page: i + 2,
-      total: Math.ceil(all.length / 10),
-    },
-  }));
+  const posts = await postsForListing();
+  const total = Math.ceil(posts.length / postsPerPage);
+  return Array.from({ length: Math.max(0, total - 1) }, (_, index) => {
+    const page = index + 2;
+    return {
+      params: { page: String(page) },
+      props: {
+        posts: posts.slice((page - 1) * postsPerPage, page * postsPerPage),
+        count: posts.length,
+        page,
+      },
+    };
+  });
 }
 ---
 
-<Home {...Astro.props} />
+<Writing {...Astro.props} />

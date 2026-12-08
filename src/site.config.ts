@@ -21,7 +21,8 @@ export const siteConfig = {
   favicon: '/img/ucas.webp',
   defaultImage: '/img/bg/background4.png',
   navigation: [
-    { href: '/', label: '文章' },
+    { href: '/', label: '首页' },
+    { href: '/blog/', label: '文章' },
     { href: '/archives/', label: '归档' },
     { href: '/picture/', label: '照片' },
     { href: '/status/', label: '状态' },
@@ -29,15 +30,20 @@ export const siteConfig = {
     { href: '/links/', label: '友链' },
   ],
   home: {
-    eyebrow: "MUNGER'S DIGITAL GARDEN",
-    heading: ['写下思考，', '也收藏', '生活。'],
-    introduction: ['在技术与日常之间，留下一些文字。', '保持好奇，认真生活，做时间的朋友。'],
-    greeting: "Hello, I'm Munger!👋👋👋",
-    heroCaption: '长命功夫长命做',
-    heroSignature: 'SLOW IS FAST.',
-    profile: ['技术探索者，生活记录者。', '拥抱开源，也拥抱生活的无限可能。'],
-    photoCard: { src: '/img/life/suzhou3.jpeg', title: '生活的切片', text: '在路上，也在当下 ↗' },
-    sidebarNote: ['“读万卷书，行万里路。”', '把每一个普通的日子，过成自己的风景。'],
+    introduction:
+      '见字如面，我是杨桂淼，中国科学院大学硕士研究生。我关注多模态检索、视觉问答和向量存储，在这里记录科研、技术学习和日常生活。',
+    education: [
+      {
+        name: '中国科学院大学 · 中国科学院信息工程研究所',
+        detail: '网络空间安全 · 学术型硕士',
+        period: '2024.09 — 至今',
+      },
+      {
+        name: '河北大学',
+        detail: '信息管理与信息系统 · 管理学学士',
+        period: '2020.09 — 2024.07',
+      },
+    ],
   },
   status: {
     heading: 'Live',

@@ -19,6 +19,11 @@ const fullTitle = title
   : `${siteConfig.title} · ${siteConfig.titleSuffix}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const nav = siteConfig.navigation;
+const pathname = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  href === '/'
+    ? pathname === '/'
+    : pathname.startsWith(href) || (href === '/blog/' && pathname.startsWith('/page/'));
 ---
 
 <!doctype html>
@@ -60,12 +65,8 @@ const nav = siteConfig.navigation;
       <nav aria-label="主导航">
         {nav.map(({ href, label }) => (
           <a
-            class:list={{
-              active:
-                href === '/'
-                  ? Astro.url.pathname === '/' || Astro.url.pathname.startsWith('/page/')
-                  : Astro.url.pathname.startsWith(href),
-            }}
+            class:list={{ active: isCurrent(href) }}
+            aria-current={isCurrent(href) ? (pathname === href ? 'page' : 'location') : undefined}
             href={href}
           >
             {label}

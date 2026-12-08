@@ -1,0 +1,8 @@
+---
+import Writing from '../../components/Writing.astro';
+import { postsForListing, postsPerPage } from '../../lib/posts';
+
+const posts = await postsForListing();
+---
+
+<Writing posts={posts.slice(0, postsPerPage)} count={posts.length} page={1} />

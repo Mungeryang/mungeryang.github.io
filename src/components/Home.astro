@@ -1,140 +1,265 @@
 ---
 import Base from '../layouts/Base.astro';
+import PublishingCalendar from './PublishingCalendar.astro';
+import { allPosts, dateLabel } from '../lib/posts';
 import { siteConfig } from '../site.config';
-import PostList from './PostList.astro';
-import { taxonomyUrl, type Post } from '../lib/posts';
-interface Props {
-  posts: Post[];
-  all: Post[];
-  page: number;
-  total: number;
-}
-const { posts, all, page, total } = Astro.props;
-const tags = [...new Set(all.flatMap((post) => post.data.tags))].slice(0, 9);
+
+const { author, home, tagline } = siteConfig;
+const posts = await allPosts();
+const latestDate = posts[0] && dateLabel(posts[0]);
+const categoryCount = new Set(posts.flatMap((post) => post.data.categories)).size;
 ---
 
-<Base title={page > 1 ? `文章 · 第 ${page} 页` : undefined}>
-  <section class="hero shell">
-    <div class="hero-copy">
-      <div class="eyebrow">
-        <span class="status-dot"></span> {siteConfig.home.eyebrow}
-      </div>
-      <h1>
-        {siteConfig.home.heading[0]}
-        <br />
-        {siteConfig.home.heading[1]}
-        <span class="accent-text">{siteConfig.home.heading[2]}</span>
-      </h1>
-      <p>
-        {siteConfig.home.introduction.map((line, index) => (
-          <>
-            {index > 0 && <br />}
-            {line}
-          </>
-        ))}
-      </p>
-      <a class="hero-link" href="/about/">
-        {siteConfig.home.greeting} <span>↗</span>
-      </a>
-    </div>
-    <div class="hero-image">
-      <img
-        src={siteConfig.defaultImage}
-        alt="博客里的一隅风景"
-        width="800"
-        height="600"
-        fetchpriority="high"
-      />
-      <div class="image-caption">
-        <span>{siteConfig.home.heroCaption}</span>
-        <span>{siteConfig.home.heroSignature}</span>
-      </div>
-    </div>
-  </section>
-  <section class="content-grid shell" id="writing">
-    <div class="writing">
-      <div class="section-title">
-        <h2>
-          文字与思考 <span>WRITING</span>
-        </h2>
-        <span class="count">{all.length} 篇记录</span>
-      </div>
-      <PostList posts={posts} />
-      <nav class="pagination" aria-label="文章分页">
-        {page > 1 ? (
-          <a href={page === 2 ? '/#writing' : `/page/${page - 1}/#writing`}>← 上一页</a>
-        ) : (
-          <span>从这里开始</span>
-        )}
-        <span>
-          {String(page).padStart(2, '0')} / {String(total).padStart(2, '0')}
-        </span>
-        {page < total && <a href={`/page/${page + 1}/#writing`}>下一页 →</a>}
-      </nav>
-    </div>
-    <aside class="sidebar">
-      <section class="profile-card">
-        <img
-          class="avatar"
-          src={siteConfig.author.avatar}
-          alt={siteConfig.author.displayName}
-          width="72"
-          height="72"
-        />
-        <span class="eyebrow">THE PERSON BEHIND THE WORDS</span>
-        <h2>
-          {siteConfig.author.displayName} <span>{siteConfig.author.nickname}</span>
-        </h2>
-        <p>
-          {siteConfig.home.profile.map((line, index) => (
-            <>
-              {index > 0 && <br />}
-              {line}
-            </>
-          ))}
+<Base>
+  <div class="home-overview shell">
+    <header class="home-profile">
+      <img src={author.avatar} alt="" width="144" height="144" fetchpriority="high" />
+      <div>
+        <h1>{author.displayName}</h1>
+        <p class="home-tagline">
+          {author.nickname} · {tagline}
         </p>
-        <a href="/about/">
-          更多关于我 <span>↗</span>
-        </a>
-        <div class="profile-links">
-          <a href={siteConfig.author.github}>GitHub ↗</a>
-          <a href="/rss.xml">RSS ↗</a>
+        <nav class="home-actions" aria-label="个人链接">
+          <a class="home-button home-button-primary" href="/blog/">
+            浏览文章 <span aria-hidden="true">→</span>
+          </a>
+          <a class="home-button" href={author.github}>
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+          <a class="home-button" href="/self/">
+            简历
+          </a>
+          <a class="home-button" href="/rss.xml">
+            RSS
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="home-section" aria-labelledby="home-about">
+      <h2 id="home-about">关于我</h2>
+      <div>
+        <p class="home-intro">{home.introduction}</p>
+        <div class="home-more">
+          <a class="home-button" href="/about/">
+            更多关于我 <span aria-hidden="true">→</span>
+          </a>
         </div>
-      </section>
-      <section class="topic-section">
-        <h3>
-          探索一些话题 <span>TOPICS</span>
-        </h3>
-        <div class="topic-cloud">
-          {tags.map((tag) => (
-            <a href={taxonomyUrl('tags', tag)}>{tag}</a>
+      </div>
+    </section>
+
+    {home.education.length > 0 && (
+      <section class="home-section" aria-labelledby="home-education">
+        <h2 id="home-education">教育经历</h2>
+        <ul class="home-education">
+          {home.education.map(({ name, detail, period }) => (
+            <li>
+              <h3>{name}</h3>
+              <p>{detail}</p>
+              <p class="education-period">{period}</p>
+            </li>
           ))}
-        </div>
-        <a class="subtle-link" href="/tags/">
-          全部标签 →
-        </a>
+        </ul>
       </section>
-      <a class="photo-card" href="/picture/">
-        <img
-          src={siteConfig.home.photoCard.src}
-          alt="旅途中的风景"
-          loading="lazy"
-          width="400"
-          height="300"
-        />
+    )}
+
+    <section class="home-section" aria-labelledby="home-statistics">
+      <h2 id="home-statistics">博客统计</h2>
+      <dl class="home-stats">
         <div>
-          <span>{siteConfig.home.photoCard.title}</span>
-          <strong>{siteConfig.home.photoCard.text}</strong>
+          <dt>已发布文章</dt>
+          <dd>{posts.length}</dd>
         </div>
-      </a>
-      <p class="sidebar-note">
-        {siteConfig.home.sidebarNote.map((line, index) => (
-          <>
-            {index > 0 && <br />}
-            {line}
-          </>
-        ))}
-      </p>
-    </aside>
-  </section>
+        <div>
+          <dt>最近发布</dt>
+          <dd class="home-stat-date">
+            {latestDate ? <time datetime={latestDate}>{latestDate}</time> : '—'}
+          </dd>
+        </div>
+        <div>
+          <dt>文章分类</dt>
+          <dd>{categoryCount}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <PublishingCalendar dates={posts.map(dateLabel)} />
+  </div>
 </Base>
+
+<style>
+  .home-overview {
+    --secondary-ink: color-mix(in srgb, var(--ink) 72%, var(--muted));
+    max-width: 872px;
+    display: grid;
+    gap: 38px;
+    padding-block: 34px 64px;
+  }
+  .home-profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+  }
+  .home-profile img {
+    flex: none;
+    inline-size: 144px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+  }
+  .home-profile h1 {
+    font-size: 34px;
+    line-height: 1.2;
+    margin: 0;
+  }
+  .home-tagline {
+    color: var(--secondary-ink);
+    margin: 9px 0 15px;
+    line-height: 1.6;
+  }
+  .home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .home-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--paper);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .home-button:hover {
+    border-color: var(--accent);
+  }
+  .home-button-primary {
+    background: var(--soft);
+    color: var(--accent);
+  }
+  .home-section {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 24px;
+  }
+  .home-section h2 {
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .home-intro {
+    font-size: 15px;
+    line-height: 1.95;
+    color: var(--secondary-ink);
+    margin: 0;
+  }
+  .home-more {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+  }
+  .home-education,
+  .home-stats {
+    display: grid;
+    padding: 0;
+    margin: 0;
+    gap: 12px;
+  }
+  .home-education {
+    list-style: none;
+  }
+  .home-education li,
+  .home-stats > div {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .home-education li {
+    padding: 16px 22px;
+  }
+  .home-education h3 {
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .home-education p {
+    color: var(--secondary-ink);
+    line-height: 1.6;
+    margin: 4px 0 0;
+  }
+  .home-education .education-period {
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .home-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .home-stats > div {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 17px 8px;
+    min-height: 96px;
+    text-align: center;
+  }
+  .home-stats dt {
+    color: var(--secondary-ink);
+    font-size: 13px;
+  }
+  .home-stats dd {
+    font-size: 25px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    margin: 0;
+  }
+  .home-stats .home-stat-date {
+    font-size: clamp(13px, 2.5vw, 19px);
+  }
+  @media (max-width: 640px) {
+    .home-overview {
+      gap: 28px;
+      padding-block: 28px 46px;
+    }
+    .home-section {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .home-profile {
+      flex-wrap: wrap;
+      gap: 14px;
+      text-align: center;
+    }
+    .home-profile > div {
+      flex-basis: 100%;
+    }
+    .home-profile img {
+      inline-size: 104px;
+    }
+    .home-profile h1 {
+      font-size: 29px;
+    }
+    .home-actions {
+      justify-content: center;
+    }
+    .home-education li {
+      padding-inline: 16px;
+    }
+    .home-stats {
+      gap: 8px;
+    }
+    .home-stats > div {
+      padding-inline: 4px;
+      min-height: 80px;
+    }
+  }
+</style>
