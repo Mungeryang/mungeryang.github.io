@@ -21,7 +21,6 @@ export const siteConfig = {
   favicon: '/img/ucas.webp',
   defaultImage: '/img/bg/background4.png',
   navigation: [
-    { href: '/', label: '首页' },
     { href: '/blog/', label: '文章' },
     { href: '/archives/', label: '归档' },
     { href: '/picture/', label: '照片' },
