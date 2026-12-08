@@ -10,7 +10,7 @@ export const siteConfig = {
   author: {
     name: 'Munger Yang',
     displayName: '杨桂淼',
-    fullName: 'Guimiao Yang · 杨桂淼',
+    fullName: 'Guimiao Yang',
     nickname: 'Munger',
     github: 'https://github.com/Mungeryang',
     avatar: '/img/bg/person1.png',
