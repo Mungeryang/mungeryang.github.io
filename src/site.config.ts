@@ -6,6 +6,7 @@ export const siteConfig = {
   description: '杨桂淼的个人博客。记录科研探索、技术学习和个人成长。slow is fast，长命功夫长命做。',
   rssDescription: 'slow is fast · 技术探索、科研心路与生活记录',
   language: 'zh-CN',
+  launchedAt: '2023-06-22T10:23:24+08:00',
   author: {
     name: 'Munger Yang',
     displayName: '杨桂淼',
@@ -34,17 +35,30 @@ export const siteConfig = {
     huggingFace: 'https://huggingface.co/goodman2001',
     email: 'yangguimiao@iie.ac.cn',
     introduction:
-      '见字如面，我是杨桂淼，中国科学院大学硕士研究生。我关注多模态检索、视觉问答和向量存储，在这里记录科研、技术学习和日常生活。',
+      'Assistant Engineer，关注AI原生存算技术｜AI Data Infra \n在这里记录科研探索、技术学习和日常生活。拥抱开源、拥抱AI，悟已往之不谏，知来者之可追。',
+    work: [
+      {
+        name: '中国科学院信息工程研究所(第六研究室)',
+        detail: '助理工程师 · 工程技术研究',
+        period: '2026.11 — 至今',
+        href: 'https://www.iie.ac.cn/',
+        emblem: '/img/education/iie.webp',
+      },
+    ],
     education: [
       {
-        name: '中国科学院大学 · 中国科学院信息工程研究所',
+        name: '中国科学院大学',
         detail: '网络空间安全 · 学术型硕士',
-        period: '2024.09 — 至今',
+        period: '2024.09 — 2027.06',
+        href: 'https://www.ucas.ac.cn/',
+        emblem: '/img/education/ucas.webp',
       },
       {
         name: '河北大学',
         detail: '信息管理与信息系统 · 管理学学士',
-        period: '2020.09 — 2024.07',
+        period: '2020.09 — 2024.06',
+        href: 'https://www.hbu.edu.cn/',
+        emblem: '/img/education/hbu.webp',
       },
     ],
   },

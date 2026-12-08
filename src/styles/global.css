@@ -256,10 +256,6 @@ img {
 .footer-right {
   text-align: right;
 }
-.footer-right span {
-  margin-inline: 10px;
-  opacity: 0.5;
-}
 .icp {
   font-size: 9px;
 }

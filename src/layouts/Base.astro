@@ -108,13 +108,6 @@ const isCurrent = (href: string) =>
           © {siteConfig.footer.startYear}–{new Date().getFullYear()} {siteConfig.author.name} ·
           Built with <a href="https://astro.build/">Astro</a>
         </p>
-        <p>
-          <a href="/rss.xml">RSS</a>
-          <span> / </span>
-          <a href={siteConfig.author.github}>GitHub</a>
-          <span> / </span>
-          <a href="/self/">简历</a>
-        </p>
         {siteConfig.footer.icp && (
           <a class="icp" href="https://beian.miit.gov.cn/">
             {siteConfig.footer.icp}

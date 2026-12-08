@@ -7,11 +7,19 @@
 - 网站地址、名称、摘要、图标及默认分享图。
 - 作者姓名、头像、GitHub 地址、页脚和备案信息。
 - 顶部导航的名称、顺序、链接。
-- 首页简介及教育经历。
+- 首页标语、简介、联系方式、工作经历及教育经历。
 - 状态页英文标题和说明。
 - 评论是否启用及 Waline 服务地址。
 
 将 `comments.enabled` 设为 `false` 可以关闭评论，不需要删除组件。导出的 starter 默认关闭评论。
+
+## 编辑首页总览
+
+在 `src/site.config.ts` 修改 `author.name`、`author.avatar` 和 `author.github` 可以更新头像旁的姓名、头像及 GitHub 链接。首页标语和简介分别是 `home.tagline` 和 `home.introduction`。所在地、Hugging Face 链接和邮箱也在 `home` 内。
+
+在 `home.introduction` 的字符串里用 `\n` 换行。`home.work` 对应工作经历，`home.education` 对应教育经历。每条记录里，`name` 是机构名称，`detail` 是职位或专业与学位，`period` 是时间，`href` 是点击后的网址，`emblem` 是标识图片路径。把新图片放到 `public/img/education/`，例如填写 `emblem: '/img/education/my-school.webp'`。在 `src/components/Home.astro` 搜索 `.experience-emblem` 可以调整标识大小和透明度。
+
+在项目目录运行 `npm run dev` 并打开终端显示的地址。保存文件后，浏览器会自动更新。在线天数取自 `launchedAt`，文章数量、最近发布日期和热力图由文章内容生成。
 
 ## 内容与视图
 
