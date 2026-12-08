@@ -30,6 +30,10 @@ export const siteConfig = {
     { href: '/links/', label: '友链' },
   ],
   home: {
+    tagline: '认真生活，慢慢记录。',
+    location: '',
+    huggingFace: '',
+    email: '',
     introduction: '在这里记录想法与日常，分享技术学习和生活见闻。',
     education: [] as { name: string; detail: string; period: string }[],
   },

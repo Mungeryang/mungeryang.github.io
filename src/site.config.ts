@@ -29,6 +29,10 @@ export const siteConfig = {
     { href: '/links/', label: '友链' },
   ],
   home: {
+    tagline: 'Slow is Fast！',
+    location: 'Beijing',
+    huggingFace: 'https://huggingface.co/goodman2001',
+    email: 'yangguimiao@iie.ac.cn',
     introduction:
       '见字如面，我是杨桂淼，中国科学院大学硕士研究生。我关注多模态检索、视觉问答和向量存储，在这里记录科研、技术学习和日常生活。',
     education: [
