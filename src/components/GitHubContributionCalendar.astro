@@ -1,0 +1,143 @@
+---
+import { githubContributions } from '../lib/github-contributions';
+
+interface Props {
+  profile: string;
+}
+
+const { profile } = Astro.props;
+const days = await githubContributions(profile);
+const firstDate = days?.[0].date;
+const lastDate = days?.at(-1)?.date;
+const weekStart = new Date(firstDate ?? 0);
+weekStart.setUTCDate(weekStart.getUTCDate() - weekStart.getUTCDay());
+const millisecondsPerWeek = 7 * 24 * 60 * 60 * 1000;
+const cells = (days ?? []).map((day) => {
+  const date = new Date(day.date);
+  return {
+    ...day,
+    column: Math.floor((date.valueOf() - weekStart.valueOf()) / millisecondsPerWeek) + 1,
+    row: date.getUTCDay() + 1,
+  };
+});
+const weeks = cells.at(-1)?.column ?? 0;
+const months = cells.filter(({ date, column }) => date.endsWith('-01') && column <= weeks - 2);
+const total = cells.reduce((sum, day) => sum + day.count, 0);
+const firstYear = firstDate?.slice(0, 4);
+const lastYear = lastDate?.slice(0, 4);
+const years = firstYear === lastYear ? firstYear : `${firstYear} ~ ${lastYear}`;
+---
+
+{days ? (
+  <figure class="contribution-calendar" style={`--calendar-weeks: ${weeks}`}>
+    <div class="calendar-months" aria-hidden="true">
+      {months.map(({ date, column }) => (
+        <span style={`grid-column: ${column}`}>{Number(date.slice(5, 7))}月</span>
+      ))}
+    </div>
+    <div class="calendar-grid" aria-hidden="true">
+      {cells.map(({ date, count, level, column, row }) => (
+        <span
+          data-level={level}
+          style={`grid-area: ${row} / ${column}`}
+          title={`${date} · ${count} ${count === 1 ? 'contribution' : 'contributions'}`}
+        ></span>
+      ))}
+    </div>
+    <figcaption>
+      <a href={`${profile.replace(/\/$/, '')}#js-contribution-activity-description`}>
+        {total.toLocaleString('en-US')} contributions in {years}
+      </a>
+      <span class="calendar-legend" aria-hidden="true">
+        <span>Less</span>
+        {[0, 1, 2, 3, 4].map((level) => (
+          <span data-level={level}></span>
+        ))}
+        <span>More</span>
+      </span>
+    </figcaption>
+  </figure>
+) : (
+  /^https:\/\/github\.com\/[a-z\d-]+\/?$/i.test(profile) && (
+    <div class="contribution-calendar">
+      <a href={profile}>View contributions on GitHub ↗</a>
+    </div>
+  )
+)}
+
+<style>
+  .contribution-calendar {
+    margin: 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--secondary-ink);
+  }
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .calendar-months,
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--calendar-weeks), minmax(0, 1fr));
+    gap: clamp(2px, 0.32vw, 4px);
+  }
+  .calendar-months {
+    margin-bottom: 6px;
+    font-size: 11px;
+  }
+  .calendar-months span {
+    grid-row: 1;
+    white-space: nowrap;
+  }
+  .calendar-grid {
+    grid-template-rows: repeat(7, auto);
+  }
+  [data-level] {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    aspect-ratio: 1;
+  }
+  [data-level='1'] {
+    background: color-mix(in srgb, var(--accent) 23%, var(--soft));
+    border-color: transparent;
+  }
+  [data-level='2'] {
+    background: color-mix(in srgb, var(--accent) 45%, var(--soft));
+    border-color: transparent;
+  }
+  [data-level='3'] {
+    background: color-mix(in srgb, var(--accent) 71%, var(--soft));
+    border-color: transparent;
+  }
+  [data-level='4'] {
+    background: var(--accent);
+    border-color: transparent;
+  }
+  .calendar-legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-left: auto;
+    font-size: 11px;
+  }
+  .calendar-legend [data-level] {
+    width: 10px;
+  }
+  @media (max-width: 520px) {
+    .calendar-months span:nth-child(even) {
+      visibility: hidden;
+    }
+    .calendar-grid span {
+      border: 0;
+      border-radius: 1px;
+    }
+  }
+</style>

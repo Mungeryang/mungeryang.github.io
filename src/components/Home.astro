@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import PublishingCalendar from './PublishingCalendar.astro';
+import GitHubContributionCalendar from './GitHubContributionCalendar.astro';
 import GitHubLogo from './icons/github.svg';
 import HuggingFaceLogo from './icons/hugging-face.svg';
 import { allPosts, dateLabel } from '../lib/posts';
@@ -9,8 +9,8 @@ import { siteConfig } from '../site.config';
 
 const { author, home, launchedAt } = siteConfig;
 const experienceSections = [
-  { id: 'home-work', title: '工作经历', entries: home.work },
-  { id: 'home-education', title: '教育经历', entries: home.education },
+  { id: 'home-work', title: 'Work', entries: home.work },
+  { id: 'home-education', title: 'Education', entries: home.education },
 ];
 const posts = await allPosts();
 const latestDate = posts[0] && dateLabel(posts[0]);
@@ -62,7 +62,7 @@ const latestDate = posts[0] && dateLabel(posts[0]);
     </header>
 
     <section class="home-section" aria-labelledby="home-about">
-      <h2 id="home-about">关于我</h2>
+      <h2 id="home-about">About</h2>
       <div>
         <p class="home-intro">{home.introduction}</p>
         <div class="home-more">
@@ -101,7 +101,7 @@ const latestDate = posts[0] && dateLabel(posts[0]);
       ))}
 
     <section class="home-section" aria-labelledby="home-statistics">
-      <h2 id="home-statistics">博客统计</h2>
+      <h2 id="home-statistics">Statistics</h2>
       <dl class="home-stats">
         <div>
           <dt>已发布文章</dt>
@@ -136,7 +136,7 @@ const latestDate = posts[0] && dateLabel(posts[0]);
       </dl>
     </section>
 
-    <PublishingCalendar dates={posts.map(dateLabel)} />
+    <GitHubContributionCalendar profile={author.github} />
   </div>
 </Base>
 

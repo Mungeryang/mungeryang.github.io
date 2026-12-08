@@ -48,14 +48,14 @@ export const siteConfig = {
     education: [
       {
         name: '中国科学院大学',
-        detail: '网络空间安全 · 学术型硕士',
+        detail: '网络空间安全，硕士研究生',
         period: '2024.09 — 2027.06',
         href: 'https://www.ucas.ac.cn/',
         emblem: '/img/education/ucas.webp',
       },
       {
         name: '河北大学',
-        detail: '信息管理与信息系统 · 管理学学士',
+        detail: '信息管理与信息系统专业，本科',
         period: '2020.09 — 2024.06',
         href: 'https://www.hbu.edu.cn/',
         emblem: '/img/education/hbu.webp',

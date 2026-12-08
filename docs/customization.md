@@ -19,7 +19,7 @@
 
 在 `home.introduction` 的字符串里用 `\n` 换行。`home.work` 对应工作经历，`home.education` 对应教育经历。每条记录里，`name` 是机构名称，`detail` 是职位或专业与学位，`period` 是时间，`href` 是点击后的网址，`emblem` 是标识图片路径。把新图片放到 `public/img/education/`，例如填写 `emblem: '/img/education/my-school.webp'`。在 `src/components/Home.astro` 搜索 `.experience-emblem` 可以调整标识大小和透明度。
 
-在项目目录运行 `npm run dev` 并打开终端显示的地址。保存文件后，浏览器会自动更新。在线天数取自 `launchedAt`，文章数量、最近发布日期和热力图由文章内容生成。
+在项目目录运行 `npm run dev` 并打开终端显示的地址。保存文件后，浏览器会自动更新。在线天数取自 `launchedAt`，文章数量和最近发布日期由文章内容生成。贡献热力图在构建时从 `author.github` 指定的 GitHub 个人主页获取最近一年的公开日历。
 
 ## 内容与视图
 
