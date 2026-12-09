@@ -8,6 +8,9 @@ import { siteOnlineDays } from '../lib/site-age';
 import { siteConfig } from '../site.config';
 
 const { author, home, launchedAt } = siteConfig;
+const introSegments = new Intl.Segmenter(siteConfig.language, { granularity: 'grapheme' }).segment(
+  home.introduction,
+);
 const experienceSections = [
   { id: 'home-work', title: 'Work', entries: home.work },
   { id: 'home-education', title: 'Education', entries: home.education },
@@ -64,7 +67,11 @@ const latestDate = posts[0] && dateLabel(posts[0]);
     <section class="home-section" aria-labelledby="home-about">
       <h2 id="home-about">About</h2>
       <div>
-        <p class="home-intro">{home.introduction}</p>
+        <p class="home-intro">
+          {Array.from(introSegments, ({ segment }, index) => (
+            <span style={`--letter-index: ${index}`}>{segment}</span>
+          ))}
+        </p>
         <div class="home-more">
           <a class="home-button" href="/about/">
             更多关于我 <span aria-hidden="true">→</span>
@@ -236,6 +243,20 @@ const latestDate = posts[0] && dateLabel(posts[0]);
     line-height: 1.95;
     color: var(--secondary-ink);
     margin: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .home-intro span {
+      animation: type-in 24ms steps(1, end) both;
+      animation-delay: calc(var(--letter-index) * 24ms);
+    }
+  }
+  @keyframes type-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
   .home-more {
     display: flex;

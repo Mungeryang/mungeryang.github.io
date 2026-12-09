@@ -67,10 +67,23 @@ const years = firstYear === lastYear ? firstYear : `${firstYear} ~ ${lastYear}`;
 
 <style>
   .contribution-calendar {
+    /* GitHub's default contribution colors for the corresponding theme. */
+    --contribution-0: #eff2f5;
+    --contribution-1: #aceebb;
+    --contribution-2: #4ac26b;
+    --contribution-3: #2da44e;
+    --contribution-4: #116329;
     margin: 0;
     padding-top: 16px;
     border-top: 1px solid var(--line);
     color: var(--secondary-ink);
+  }
+  :global([data-theme='dark']) .contribution-calendar {
+    --contribution-0: #151b23;
+    --contribution-1: #033a16;
+    --contribution-2: #196c2e;
+    --contribution-3: #2ea043;
+    --contribution-4: #56d364;
   }
   figcaption {
     display: flex;
@@ -99,25 +112,25 @@ const years = firstYear === lastYear ? firstYear : `${firstYear} ~ ${lastYear}`;
     grid-template-rows: repeat(7, auto);
   }
   [data-level] {
-    background: var(--soft);
+    background: var(--contribution-0);
     border: 1px solid var(--line);
     border-radius: 2px;
     aspect-ratio: 1;
   }
   [data-level='1'] {
-    background: color-mix(in srgb, var(--accent) 23%, var(--soft));
+    background: var(--contribution-1);
     border-color: transparent;
   }
   [data-level='2'] {
-    background: color-mix(in srgb, var(--accent) 45%, var(--soft));
+    background: var(--contribution-2);
     border-color: transparent;
   }
   [data-level='3'] {
-    background: color-mix(in srgb, var(--accent) 71%, var(--soft));
+    background: var(--contribution-3);
     border-color: transparent;
   }
   [data-level='4'] {
-    background: var(--accent);
+    background: var(--contribution-4);
     border-color: transparent;
   }
   .calendar-legend {

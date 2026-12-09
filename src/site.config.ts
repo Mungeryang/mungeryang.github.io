@@ -34,7 +34,7 @@ export const siteConfig = {
     huggingFace: 'https://huggingface.co/goodman2001',
     email: 'yangguimiao@iie.ac.cn',
     introduction:
-      'Assistant Engineer，关注AI原生存算技术｜AI Data Infra \n在这里记录科研探索、技术学习和日常生活。拥抱开源、拥抱AI，悟已往之不谏，知来者之可追。',
+      'Assistant Engineer，关注AI原生存算技术｜AI Data Infra\n在这里记录科研探索、技术学习和日常生活。',
     work: [
       {
         name: '中国科学院信息工程研究所(第六研究室)',
