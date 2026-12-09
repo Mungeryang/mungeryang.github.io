@@ -68,8 +68,8 @@ const latestDate = posts[0] && dateLabel(posts[0]);
       <h2 id="home-about">About</h2>
       <div>
         <p class="home-intro">
-          {Array.from(introSegments, ({ segment }, index) => (
-            <span style={`--letter-index: ${index}`}>{segment}</span>
+          {Array.from(introSegments, ({ segment }) => (
+            <span>{segment}</span>
           ))}
         </p>
         <div class="home-more">
@@ -154,6 +154,32 @@ const latestDate = posts[0] && dateLabel(posts[0]);
   if (counter?.dataset.siteLaunchedAt) {
     counter.textContent = String(siteOnlineDays(counter.dataset.siteLaunchedAt));
   }
+
+  const introLetters = Array.from(document.querySelectorAll('.home-intro span'));
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const typingInterval = 24;
+  const readingPause = 3000;
+  const cycleDuration = introLetters.length * typingInterval + readingPause;
+  let introAnimations: Animation[] = [];
+
+  function updateIntroAnimation() {
+    introAnimations.forEach((animation) => animation.cancel());
+    introAnimations = reducedMotion.matches
+      ? []
+      : introLetters.map((letter, index) =>
+          letter.animate(
+            [
+              { opacity: 0, easing: 'step-end' },
+              { opacity: 1, offset: ((index + 1) * typingInterval) / cycleDuration },
+              { opacity: 1 },
+            ],
+            { duration: cycleDuration, iterations: Infinity },
+          ),
+        );
+  }
+
+  updateIntroAnimation();
+  reducedMotion.addEventListener('change', updateIntroAnimation);
 </script>
 
 <style>
@@ -243,20 +269,6 @@ const latestDate = posts[0] && dateLabel(posts[0]);
     line-height: 1.95;
     color: var(--secondary-ink);
     margin: 0;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .home-intro span {
-      animation: type-in 24ms steps(1, end) both;
-      animation-delay: calc(var(--letter-index) * 24ms);
-    }
-  }
-  @keyframes type-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
   }
   .home-more {
     display: flex;

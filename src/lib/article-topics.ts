@@ -1,7 +1,7 @@
 import type { Post } from './posts';
 
 export const articleTopics = [
-  { slug: 'research', label: '研究' },
+  { slug: 'research', label: '研究', title: 'Research & Technology' },
   { slug: 'learning', label: '学习' },
   { slug: 'thoughts', label: '思想' },
   { slug: 'summaries', label: '总结' },

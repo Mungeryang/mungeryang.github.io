@@ -13,7 +13,8 @@ interface Props {
 
 const { posts, count, page, topic } = Astro.props;
 const total = Math.max(1, Math.ceil(count / postsPerPage));
-const sectionTitle = topic?.label ?? '文章';
+const topicTitle = topic && ('title' in topic ? topic.title : topic.label);
+const sectionTitle = topicTitle ?? '文章';
 const pageHref = (pageNumber: number) => {
   if (topic) return articleTopicUrl(topic, pageNumber) + '#writing';
   return pageNumber === 1 ? '/blog/#writing' : `/page/${pageNumber}/#writing`;
@@ -23,15 +24,15 @@ const pageHref = (pageNumber: number) => {
 <Base title={page > 1 ? `${sectionTitle} · 第 ${page} 页` : sectionTitle}>
   <section class="page-shell shell" id="writing">
     <header class="page-heading">
-      <h1>{topic?.label ?? '文字与思考'}</h1>
+      <h1>{topicTitle ?? '文字与思考'}</h1>
       <p>共 {count} 篇文章</p>
       <div class="archive-shortcuts">
         {topic ? <a href="/blog/">← 全部文章</a> : <a href="/archives/">按时间归档 ↗</a>}
-        <a href="/categories/">按分类浏览 ↗</a>
-        <a href="/tags/">按标签浏览 ↗</a>
+        <a href="/categories/">按分类浏览{!topic && ' ↗'}</a>
+        <a href="/tags/">按标签浏览{!topic && ' ↗'}</a>
       </div>
     </header>
-    {count ? <PostList posts={posts} /> : <p>暂无文章。</p>}
+    {count ? <PostList posts={posts} showTitleArrow={!topic} /> : <p>暂无文章。</p>}
     {total > 1 && (
       <nav class="pagination" aria-label="文章分页">
         {page > 1 && (

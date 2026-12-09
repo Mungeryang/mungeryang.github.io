@@ -2,8 +2,9 @@
 import { dateLabel, excerpt, postUrl, type Post } from '../lib/posts';
 interface Props {
   posts: Post[];
+  showTitleArrow?: boolean;
 }
-const { posts } = Astro.props;
+const { posts, showTitleArrow = true } = Astro.props;
 ---
 
 <div class="post-list">
@@ -17,9 +18,11 @@ const { posts } = Astro.props;
       <h2>
         <a href={postUrl(post)}>
           {post.data.title}
-          <span class="post-arrow" aria-hidden="true">
-            ↗
-          </span>
+          {showTitleArrow && (
+            <span class="post-arrow" aria-hidden="true">
+              ↗
+            </span>
+          )}
         </a>
       </h2>
       <p class="post-excerpt">{excerpt(post)}…</p>
