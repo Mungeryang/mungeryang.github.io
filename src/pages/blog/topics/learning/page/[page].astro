@@ -1,0 +1,10 @@
+---
+import { articleTopicUrl, articleTopics } from '../../../../../lib/article-topics';
+
+export function getStaticPaths() {
+  // These pages existed before the learning articles moved to Research.
+  return ['2', '3', '4'].map((page) => ({ params: { page } }));
+}
+
+return Astro.redirect(articleTopicUrl(articleTopics[0]));
+---

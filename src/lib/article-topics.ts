@@ -22,9 +22,12 @@ export function isArticleTopicPath(path: string) {
   return path === prefix.slice(0, -1) || path.startsWith(prefix);
 }
 
-export function articleTopicSlug({ categories, tags }: Post['data']): ArticleTopic['slug'] {
+export function articleTopicSlug({
+  categories,
+  tags,
+}: Post['data']): Exclude<ArticleTopic['slug'], 'learning'> {
   const explicitTopic = articleTopics.find(({ label }) => categories.includes(label));
-  if (explicitTopic) return explicitTopic.slug;
+  if (explicitTopic) return explicitTopic.slug === 'learning' ? 'research' : explicitTopic.slug;
 
   if (categories.includes('月度总结') || categories.includes('年度总结')) return 'summaries';
   if (categories.includes('论文研读')) return 'research';
@@ -37,5 +40,5 @@ export function articleTopicSlug({ categories, tags }: Post['data']): ArticleTop
   if (categories.some((category) => ['动机', '力祥哲学', '读书笔记'].includes(category))) {
     return 'thoughts';
   }
-  return 'learning';
+  return 'research';
 }

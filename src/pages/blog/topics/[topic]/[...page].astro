@@ -6,19 +6,21 @@ import { postsForListing, postsPerPage } from '../../../../lib/posts';
 export async function getStaticPaths() {
   const posts = await postsForListing();
   const topicsByPost = new Map(posts.map((post) => [post.id, articleTopicSlug(post.data)]));
-  return articleTopics.flatMap((topic) => {
-    const filtered = posts.filter((post) => topicsByPost.get(post.id) === topic.slug);
-    const total = Math.max(1, Math.ceil(filtered.length / postsPerPage));
-    return Array.from({ length: total }, (_, index) => ({
-      params: { topic: topic.slug, page: index ? 'page/' + (index + 1) : undefined },
-      props: {
-        topic,
-        posts: filtered.slice(index * postsPerPage, (index + 1) * postsPerPage),
-        count: filtered.length,
-        page: index + 1,
-      },
-    }));
-  });
+  return articleTopics
+    .filter(({ slug }) => slug !== 'learning')
+    .flatMap((topic) => {
+      const filtered = posts.filter((post) => topicsByPost.get(post.id) === topic.slug);
+      const total = Math.max(1, Math.ceil(filtered.length / postsPerPage));
+      return Array.from({ length: total }, (_, index) => ({
+        params: { topic: topic.slug, page: index ? 'page/' + (index + 1) : undefined },
+        props: {
+          topic,
+          posts: filtered.slice(index * postsPerPage, (index + 1) * postsPerPage),
+          count: filtered.length,
+          page: index + 1,
+        },
+      }));
+    });
 }
 ---
 
