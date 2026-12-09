@@ -1,6 +1,7 @@
 ---
 import '../styles/fonts.css';
 import '../styles/global.css';
+import { articleTopics, articleTopicUrl } from '../lib/article-topics';
 import { siteConfig } from '../site.config';
 interface Props {
   title?: string;
@@ -24,6 +25,8 @@ const isCurrent = (href: string) =>
   href === '/'
     ? pathname === '/'
     : pathname.startsWith(href) || (href === '/blog/' && pathname.startsWith('/page/'));
+const currentLink = (href: string) =>
+  isCurrent(href) ? (pathname === href ? 'page' : 'location') : undefined;
 ---
 
 <!doctype html>
@@ -63,15 +66,36 @@ const isCurrent = (href: string) =>
         </span>
       </a>
       <nav aria-label="主导航">
-        {nav.map(({ href, label }) => (
-          <a
-            class:list={{ active: isCurrent(href) }}
-            aria-current={isCurrent(href) ? (pathname === href ? 'page' : 'location') : undefined}
-            href={href}
-          >
-            {label}
-          </a>
-        ))}
+        {nav.map(({ href, label }) =>
+          href === '/blog/' ? (
+            <details class="articles-nav" data-articles-nav>
+              <summary class:list={['nav-item', { active: isCurrent(href) || article }]}>
+                {label}
+                <span class="nav-chevron" aria-hidden="true"></span>
+              </summary>
+              <ul class="articles-nav-list">
+                {articleTopics.map((topic) => {
+                  const topicUrl = articleTopicUrl(topic);
+                  return (
+                    <li>
+                      <a href={topicUrl} aria-current={currentLink(topicUrl)}>
+                        {topic.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </details>
+          ) : (
+            <a
+              class:list={['nav-item', { active: isCurrent(href) }]}
+              aria-current={currentLink(href)}
+              href={href}
+            >
+              {label}
+            </a>
+          ),
+        )}
       </nav>
       <div class="header-actions">
         <a href="/search/" aria-label="搜索文章" title="搜索文章">
@@ -122,6 +146,25 @@ const isCurrent = (href: string) =>
       <img alt="" />
     </dialog>
     <script>
+      const articlesMenu = document.querySelector<HTMLDetailsElement>('[data-articles-nav]');
+      if (articlesMenu) {
+        document.addEventListener('click', (event) => {
+          if (
+            articlesMenu.open &&
+            event.target instanceof Node &&
+            !articlesMenu.contains(event.target)
+          ) {
+            articlesMenu.open = false;
+          }
+        });
+        articlesMenu.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && articlesMenu.open) {
+            articlesMenu.open = false;
+            articlesMenu.querySelector('summary')?.focus();
+          }
+        });
+      }
+
       document.getElementById('theme-toggle')?.addEventListener('click', () => {
         const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         document.documentElement.dataset.theme = theme;

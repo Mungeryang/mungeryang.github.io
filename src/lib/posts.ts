@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { isArticleTopicPath } from './article-topics';
 import { permalinkPath } from './content-utils.mjs';
 export type Post = CollectionEntry<'posts'>;
 export const postPath = (post: Post) =>
@@ -16,6 +17,7 @@ export async function allPosts() {
     const path = postPath(post);
     if (
       path === 'blog' ||
+      isArticleTopicPath(path) ||
       /^(?:about|self|picture|status|archives|categories|tags|page|search|_astro)(?:\/|$)/.test(
         path,
       )

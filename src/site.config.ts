@@ -23,7 +23,6 @@ export const siteConfig = {
   defaultImage: '/img/bg/background4.png',
   navigation: [
     { href: '/blog/', label: '文章' },
-    { href: '/archives/', label: '归档' },
     { href: '/picture/', label: '照片' },
     { href: '/status/', label: '状态' },
     { href: '/about/', label: '关于' },
