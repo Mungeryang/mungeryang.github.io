@@ -537,15 +537,45 @@ img {
   padding-left: 10px;
 }
 .license {
+  margin-top: 44px;
+  padding: 18px clamp(14px, 3vw, 22px);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 8px;
   background: var(--soft);
-  padding: 16px 22px;
-  margin-top: 50px;
-  border-radius: 4px;
-  font-size: 11px;
-  color: var(--muted);
+  font: 13px/1.65 var(--font-sans);
 }
-.license p {
-  margin: 4px 0;
+.license .license-title {
+  margin: 0 0 3px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 650;
+}
+.license .license-source {
+  display: inline-block;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.license-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 108px), 1fr));
+  gap: 10px 16px;
+  margin: 14px 0 0;
+}
+.license-details dt {
+  color: color-mix(in srgb, var(--ink) 65%, var(--muted));
+  font-size: 12px;
+}
+.license-details dd {
+  margin: 2px 0 0;
+  font-weight: 550;
+}
+.license .license-note {
+  margin: 12px 0 0;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+  color: color-mix(in srgb, var(--ink) 76%, var(--muted));
+  font-size: 12px;
 }
 .post-navigation {
   display: flex;

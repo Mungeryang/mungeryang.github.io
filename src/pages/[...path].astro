@@ -14,6 +14,8 @@ export async function getStaticPaths() {
 }
 const { post, previous, next } = Astro.props;
 const { Content, headings } = await render(post);
+const sourceUrl = new URL(postUrl(post), Astro.site);
+const licenseUrl = 'https://creativecommons.org/licenses/by/4.0/deed.zh-hans';
 const minutes = Math.max(1, Math.ceil((post.body?.length || 0) / 450));
 ---
 
@@ -41,14 +43,40 @@ const minutes = Math.max(1, Math.ceil((post.body?.length || 0) / 450));
     <div class="article-grid">
       <article class="prose">
         <Content />
-        <div class="license">
-          <p>本文作者：{siteConfig.author.name}</p>
-          <p>
-            除特别声明外，文章采用{' '}
-            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{' '}
-            许可协议，转载请注明出处。
+        <aside class="license" aria-label="文章版权">
+          <p class="license-title">{post.data.title}</p>
+          <a class="license-source" href={sourceUrl} aria-label="本文原文链接">
+            {decodeURI(sourceUrl.href)}
+          </a>
+          <dl class="license-details">
+            <div>
+              <dt>作者</dt>
+              <dd>
+                <a href="/about/" rel="author">
+                  {siteConfig.author.name}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>发布日期</dt>
+              <dd>
+                <time datetime={dateLabel(post)}>{dateLabel(post)}</time>
+              </dd>
+            </div>
+            <div>
+              <dt>许可协议</dt>
+              <dd>
+                <a href={licenseUrl} rel="license">
+                  CC BY 4.0
+                </a>
+              </dd>
+            </div>
+          </dl>
+          <p class="license-note">
+            除另有说明，本文原创内容采用 CC BY 4.0
+            许可。转载或改编时，请注明作者与原文出处，附上许可链接，并说明是否作了修改。第三方素材按其各自的许可使用。
           </p>
-        </div>
+        </aside>
         <nav class="post-navigation" aria-label="相邻文章">
           {previous && (
             <a href={postUrl(previous)}>
