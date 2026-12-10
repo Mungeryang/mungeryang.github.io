@@ -7,6 +7,7 @@ tags: 笔记
 categories: 
 - [动机]
 - [读书笔记]
+topic: life
 permalink: "/2025/01/19/寒假阅读书单/"
 ---
 

@@ -25,7 +25,10 @@ export function isArticleTopicPath(path: string) {
 export function articleTopicSlug({
   categories,
   tags,
+  topic,
 }: Post['data']): Exclude<ArticleTopic['slug'], 'learning'> {
+  if (topic) return topic;
+
   const explicitTopic = articleTopics.find(({ label }) => categories.includes(label));
   if (explicitTopic) return explicitTopic.slug === 'learning' ? 'research' : explicitTopic.slug;
 

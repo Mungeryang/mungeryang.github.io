@@ -10,6 +10,7 @@ tags:
 categories: 
 - [cs基础]
 - [力祥哲学]
+topic: research
 permalink: "/2024/11/11/C-五子棋/"
 ---
 

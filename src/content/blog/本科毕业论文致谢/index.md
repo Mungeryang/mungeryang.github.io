@@ -5,6 +5,7 @@ date: "2024-08-06 16:24:22"
 tags: 学术
 categories: 
 - [动机]
+topic: life
 permalink: "/2024/08/06/本科毕业论文致谢/"
 ---
 

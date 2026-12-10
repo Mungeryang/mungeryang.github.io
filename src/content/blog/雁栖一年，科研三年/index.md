@@ -5,6 +5,7 @@ date: "2024-08-30 23:40:46"
 tags: 科研心路
 categories: 
 - [动机]
+topic: life
 permalink: "/2024/08/30/雁栖一年，科研三年/"
 ---
 

@@ -1,6 +1,6 @@
 ---
 import Writing from '../../../../components/Writing.astro';
-import { articleTopics, articleTopicSlug } from '../../../../lib/article-topics';
+import { articleTopics, articleTopicSlug, articleTopicUrl } from '../../../../lib/article-topics';
 import { postsForListing, postsPerPage } from '../../../../lib/posts';
 
 export async function getStaticPaths() {
@@ -11,7 +11,9 @@ export async function getStaticPaths() {
     .flatMap((topic) => {
       const filtered = posts.filter((post) => topicsByPost.get(post.id) === topic.slug);
       const total = Math.max(1, Math.ceil(filtered.length / postsPerPage));
-      return Array.from({ length: total }, (_, index) => ({
+      // Keep links to the old second Thoughts page working after the posts move.
+      const pageCount = topic.slug === 'thoughts' ? Math.max(2, total) : total;
+      return Array.from({ length: pageCount }, (_, index) => ({
         params: { topic: topic.slug, page: index ? 'page/' + (index + 1) : undefined },
         props: {
           topic,
@@ -21,6 +23,10 @@ export async function getStaticPaths() {
         },
       }));
     });
+}
+const { topic, count, page } = Astro.props;
+if (page > Math.max(1, Math.ceil(count / postsPerPage))) {
+  return Astro.redirect(articleTopicUrl(topic) + '#writing');
 }
 ---
 

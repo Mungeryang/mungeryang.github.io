@@ -7,6 +7,7 @@ tags: 笔记
 categories: 
 - [动机]
 - [读书笔记]
+topic: research
 permalink: "/2026/06/10/博士科研指南/"
 ---
 

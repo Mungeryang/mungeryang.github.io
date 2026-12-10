@@ -7,6 +7,7 @@ tags:
 - 科研心路
 categories: 
 - [动机]
+topic: summaries
 permalink: "/2025/09/03/2025年8月总结与展望/"
 ---
 

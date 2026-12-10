@@ -17,6 +17,7 @@ const posts = defineCollection({
     description: z.string().optional(),
     tags: taxonomySchema,
     categories: taxonomySchema,
+    topic: z.enum(['research', 'thoughts', 'summaries', 'life']).optional(),
     permalink: permalinkSchema.optional(),
     index_img: z.string().nullish(),
     draft: z.boolean().default(false),
