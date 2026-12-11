@@ -59,11 +59,7 @@ const currentLink = (href: string) =>
     <header class="site-header shell">
       <a class="brand" href="/" aria-label={`${siteConfig.author.nickname} 的博客首页`}>
         <span class="brand-mark">{siteConfig.brand.mark}</span>
-        <span>
-          {siteConfig.brand.first}
-          <span class="brand-dot"> / </span>
-          {siteConfig.brand.last}
-        </span>
+        <span>{siteConfig.brand.label}</span>
       </a>
       <nav aria-label="主导航">
         {nav.map(({ href, label }) =>
@@ -123,7 +119,6 @@ const currentLink = (href: string) =>
       <div>
         <a class="footer-title" href="/">
           {siteConfig.title}
-          <span>↗</span>
         </a>
         <p>{siteConfig.tagline}</p>
       </div>

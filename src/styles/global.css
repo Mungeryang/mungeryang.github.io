@@ -93,9 +93,6 @@ img {
   letter-spacing: -4px;
   margin-right: 5px;
 }
-.brand-dot {
-  color: #b7becb;
-}
 .site-header nav {
   display: flex;
   gap: 32px;
@@ -294,10 +291,6 @@ img {
   font-size: 14px;
   letter-spacing: 1px;
   color: var(--ink);
-}
-.footer-title span {
-  margin-left: 17px;
-  color: var(--accent);
 }
 .site-footer p {
   margin: 9px 0 0;

@@ -15,7 +15,7 @@ export const siteConfig = {
     github: 'https://github.com/Mungeryang',
     avatar: '/img/bg/person1.png',
   },
-  brand: { mark: 'm.', first: 'MUNGER', last: 'YANG' },
+  brand: { mark: 'm.', label: 'Munger写字的地方' },
   tagline: 'slow is fast · 健健康康，内心阳光',
   slogan: '长命功夫长命做。',
   resume: '/img/jianli/miao.pdf',

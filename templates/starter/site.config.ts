@@ -23,7 +23,7 @@ export const siteConfig = {
     github: 'https://github.com/',
     avatar: '/img/template/avatar.svg',
   },
-  brand: { mark: 'm.', first: 'MY', last: 'BLOG' },
+  brand: { mark: 'm.', label: 'MY BLOG' },
   tagline: '认真生活，慢慢记录。',
   slogan: '把想法写下来。',
   resume: '/downloads/resume.txt',
